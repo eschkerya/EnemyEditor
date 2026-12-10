@@ -118,7 +118,7 @@
                 <TextBlock Text="Золото за победу:"/>
                 <TextBox x:Name="TbGold" Text="5"/>
 
-                <Button Content="ДОБАВИТЬ В СПИСОК" Click="AddButton_Click" Style="{StaticResource RedButton}" Background="#0B3B24" BorderBrush="#FFD700" Margin="0,25,0,10"/>
+                
                 <Button Content="УДАЛИТЬ ИЗ СПИСКА" Click="DeleteButton_Click" Style="{StaticResource RedButton}"/>
 
                 <Separator Margin="0,20" Background="#FFD700"/>
@@ -131,7 +131,7 @@
             </StackPanel>
         </Border>
 
-        <!-- ПРАВАЯ КОЛОНКА: Иконки -->
+        <!-- ПРАВАЯ КОЛОНКА: Иконкэээи -->
         <Border Grid.Column="2" BorderBrush="#FFD700" BorderThickness="2" CornerRadius="10" Background="#145A32">
             <DockPanel>
                 <Border DockPanel.Dock="Top" Background="#C0392B" CornerRadius="8,8,0,0" Padding="10" BorderBrush="#FFD700" BorderThickness="0,0,0,2">
