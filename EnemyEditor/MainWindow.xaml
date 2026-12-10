@@ -5,6 +5,7 @@
         Background="#0B3B24">
 
     <Window.Resources>
+        <!-- Стили для текста -->
         <Style TargetType="TextBlock">
             <Setter Property="Foreground" Value="#FFD700"/>
             <Setter Property="FontSize" Value="14"/>
@@ -12,6 +13,7 @@
             <Setter Property="Margin" Value="0,8,0,4"/>
         </Style>
 
+        <!-- Стили для полей ввода -->
         <Style TargetType="TextBox">
             <Setter Property="Background" Value="#5B1B1B"/>
             <Setter Property="Foreground" Value="#FFFFFF"/>
@@ -21,6 +23,7 @@
             <Setter Property="FontSize" Value="14"/>
         </Style>
 
+        <!-- Стили для кнопок -->
         <Style TargetType="Button">
             <Setter Property="Foreground" Value="#FFFFFF"/>
             <Setter Property="FontFamily" Value="Georgia"/>
@@ -63,6 +66,18 @@
             </Style.Triggers>
         </Style>
 
+        <Style x:Key="GreenButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#0B3B24"/>
+            <Setter Property="BorderBrush" Value="#FFD700"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#145A32"/>
+                    <Setter Property="BorderBrush" Value="#FFFFFF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Стиль карточек в списке -->
         <Style TargetType="ListBoxItem">
             <Setter Property="Background" Value="#5B1B1B"/>
             <Setter Property="BorderBrush" Value="#FFD700"/>
@@ -84,6 +99,37 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <!-- ЗОЛОТОЙ СТИЛЬ ДЛЯ ПОЛЗУНКА ПРОКРУТКИ (чтобы не было белых уродцев) -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Background" Value="#145A32"/>
+            <Setter Property="Width" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="{TemplateBinding Background}">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border Background="#FFD700" CornerRadius="6" Margin="2"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0"/>
+                                </Track.IncreaseRepeatButton>
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0"/>
+                                </Track.DecreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
     <Grid Margin="20">
@@ -93,7 +139,7 @@
             <ColumnDefinition Width="1.5*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- ЛЕВАЯ КОЛОНКА: Список -->
+        <!-- ЛЕВАЯ КОЛОНКА -->
         <Border Grid.Column="0" BorderBrush="#FFD700" BorderThickness="2" CornerRadius="10" Margin="0,0,15,0" Background="#145A32">
             <DockPanel>
                 <Border DockPanel.Dock="Top" Background="#C0392B" CornerRadius="8,8,0,0" Padding="10" BorderBrush="#FFD700" BorderThickness="0,0,0,2">
@@ -103,50 +149,57 @@
             </DockPanel>
         </Border>
 
-        <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА: Форма -->
+        <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
         <Border Grid.Column="1" BorderBrush="#FFD700" BorderThickness="2" CornerRadius="10" Margin="0,0,15,0" Background="#145A32">
             <StackPanel Margin="15">
-                <!-- НОВЫЙ УЗОР В ЗАГОЛОВКЕ -->
                 <TextBlock Text="✧˖°❄ НОВЫЙ ВРАГ ❄°˖✧" Foreground="#FFD700" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center" Margin="0,0,0,20"/>
-
                 <TextBlock Text="Имя врага:"/>
                 <TextBox x:Name="TbName"/>
-
                 <TextBlock Text="Здоровье:"/>
                 <TextBox x:Name="TbLife" Text="10"/>
-
                 <TextBlock Text="Золото за победу:"/>
                 <TextBox x:Name="TbGold" Text="5"/>
 
-                
+                <Button Content="ДОБАВИТЬ В СПИСОК" Click="AddButton_Click" Style="{StaticResource GreenButton}" Margin="0,25,0,10"/>
                 <Button Content="УДАЛИТЬ ИЗ СПИСКА" Click="DeleteButton_Click" Style="{StaticResource RedButton}"/>
 
-                <Separator Margin="0,20" Background="#FFD700"/>
+                <Separator Margin="0,15" Background="#FFD700"/>
 
                 <Button Content="СОХРАНИТЬ В JSON" Click="SaveButton_Click" Style="{StaticResource GoldButton}"/>
                 <Button Content="ЗАГРУЗИТЬ ИЗ JSON" Click="LoadButton_Click" Style="{StaticResource GoldButton}"/>
-
-                <!-- УЗОР ВНИЗУ КОЛОНКИ -->
-                <TextBlock Text="༶･･༝﹡˖˟ ⸜₍⁽ˊ꒳ˋ⁾₎⸝ ༝﹡˖˟･･༶" Foreground="#FFD700" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center" Margin="0,15,0,5"/>
+                <TextBlock Text="༶･･༝﹡˖˟ ⸜₍⁽ˊ꒳ˋ⁾₎⸝ ༝﹡˖˟･･༶" Foreground="#FFD700" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" Margin="0,15,0,0"/>
             </StackPanel>
         </Border>
 
-        <!-- ПРАВАЯ КОЛОНКА: Иконкэээи -->
+        <!-- ПРАВАЯ КОЛОНКА (ИКОНКИ) -->
         <Border Grid.Column="2" BorderBrush="#FFD700" BorderThickness="2" CornerRadius="10" Background="#145A32">
             <DockPanel>
                 <Border DockPanel.Dock="Top" Background="#C0392B" CornerRadius="8,8,0,0" Padding="10" BorderBrush="#FFD700" BorderThickness="0,0,0,2">
                     <TextBlock Text="༶･･༝﹡˖˟ ИКОНКИ ༝﹡˖˟･･༶" Foreground="#FFD700" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
                 </Border>
-                <StackPanel Margin="10">
+
+                <StackPanel Margin="10" DockPanel.Dock="Top">
                     <Button Content="ВЫБРАТЬ ПАПКУ" Click="LoadIcons_Click" Style="{StaticResource RedButton}"/>
-                    <ListBox x:Name="IconsListBox" BorderThickness="0" Background="Transparent" SelectionChanged="IconsListBox_SelectionChanged">
+                </StackPanel>
+
+                <!-- ТУТ МАГИЯ: ScrollViewer, который растягивается на оставшееся место -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="5">
+                    <ListBox x:Name="IconsListBox" BorderThickness="0" Background="Transparent" SelectionChanged="IconsListBox_SelectionChanged" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                         <ListBox.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <WrapPanel/>
+                                <!-- Задаем ширину 210, чтобы ровно 2 иконки по 100px влезали в ряд и переносились -->
+                                <WrapPanel Orientation="Horizontal" Width="210"/>
                             </ItemsPanelTemplate>
                         </ListBox.ItemsPanel>
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Width" Value="100"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                <Setter Property="Padding" Value="5"/>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
                     </ListBox>
-                </StackPanel>
+                </ScrollViewer>
             </DockPanel>
         </Border>
     </Grid>

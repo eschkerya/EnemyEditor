@@ -2,16 +2,14 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Documents;
 using System.Windows.Media.Imaging;
-using System.Xml.Linq;
 
 namespace EnemyEditor
 {
     public partial class MainWindow : Window
     {
         private CEnemyTemplateList enemyList;
-        private string selectedIconName = "default.png"; // Иконка по умолчанию
+        private string selectedIconName = "default.png";
 
         public MainWindow()
         {
@@ -25,7 +23,6 @@ namespace EnemyEditor
             EnemiesListBox.ItemsSource = enemyList.Enemies;
         }
 
-        // Загрузка иконок
         private void LoadIcons_Click(object sender, RoutedEventArgs e)
         {
             var dialog = new Microsoft.Win32.OpenFolderDialog();
@@ -33,22 +30,41 @@ namespace EnemyEditor
             {
                 string path = dialog.FolderName;
                 IconsListBox.Items.Clear();
-                string[] files = Directory.GetFiles(path, "*.png");
+
+                string[] files = Directory.GetFiles(path, "*.*", SearchOption.TopDirectoryOnly);
+                int count = 0;
 
                 foreach (string file in files)
                 {
-                    Image img = new Image
+                    string ext = Path.GetExtension(file).ToLower();
+                    if (ext == ".png" || ext == ".jpg" || ext == ".jpeg")
                     {
-                        Source = new BitmapImage(new Uri(file)),
-                        Height = 64,
-                        Margin = new Thickness(5)
-                    };
-                    IconsListBox.Items.Add(img);
+                        try
+                        {
+                            Image img = new Image
+                            {
+                                Source = new BitmapImage(new Uri(file, UriKind.Absolute)),
+                                Height = 64,
+                                Margin = new Thickness(5),
+                                ToolTip = Path.GetFileName(file)
+                            };
+                            IconsListBox.Items.Add(img);
+                            count++;
+                        }
+                        catch
+                        {
+                            // Если файл битый — пропускаем
+                        }
+                    }
+                }
+
+                if (count == 0)
+                {
+                    MessageBox.Show("В выбранной папке не найдено картинок (.png, .jpg)!\nПуть: " + path);
                 }
             }
         }
 
-        // Выбор иконки (клик по картинке в списке)
         private void IconsListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (IconsListBox.SelectedItem is Image selectedImage)
@@ -59,13 +75,24 @@ namespace EnemyEditor
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(TbName.Text)) return;
+            if (string.IsNullOrWhiteSpace(TbName.Text))
+            {
+                MessageBox.Show("Введите имя врага!");
+                return;
+            }
 
-            enemyList.AddEnemy(TbName.Text, selectedIconName,
-                int.Parse(TbLife.Text), 1.0,
-                int.Parse(TbGold.Text), 1.0, 0.5);
+            try
+            {
+                enemyList.AddEnemy(TbName.Text, selectedIconName,
+                    int.Parse(TbLife.Text), 1.0,
+                    int.Parse(TbGold.Text), 1.0, 0.5);
 
-            UpdateUI();
+                UpdateUI();
+            }
+            catch
+            {
+                MessageBox.Show("Проверьте, что здоровье и золото — это числа!");
+            }
         }
 
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
@@ -75,18 +102,23 @@ namespace EnemyEditor
                 enemyList.Enemies.Remove(selected);
                 UpdateUI();
             }
+            else
+            {
+                MessageBox.Show("Выберите врага из списка, чтобы удалить.");
+            }
         }
 
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             enemyList.SaveToJson("enemies.json");
-            MessageBox.Show("Сохранено!");
+            MessageBox.Show("Успешно сохранено в enemies.json!");
         }
 
         private void LoadButton_Click(object sender, RoutedEventArgs e)
         {
             enemyList.LoadFromJson("enemies.json");
             UpdateUI();
+            MessageBox.Show("Загружено из enemies.json!");
         }
     }
 }
