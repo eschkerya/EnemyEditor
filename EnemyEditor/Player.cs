@@ -25,7 +25,6 @@
             string goldStr = Gold.ToString();
             string costStr = UpgradeCost.ToString();
 
-            // Сравниваем числа нормально
             bool canAfford = goldStr.Length > costStr.Length ||
                             (goldStr.Length == costStr.Length && string.Compare(goldStr, costStr) >= 0);
 

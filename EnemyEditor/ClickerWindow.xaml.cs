@@ -46,7 +46,7 @@ namespace EnemyEditor
                     iconsFolder = File.ReadAllText("icons_path.txt");
                 }
 
-                // Собираем путь: Папка_иконок + Имя_файла_из_JSON
+                // Собирааю путь с джсон
                 string imagePath = Path.Combine(iconsFolder, currentEnemy.IconName);
 
                 if (File.Exists(imagePath))

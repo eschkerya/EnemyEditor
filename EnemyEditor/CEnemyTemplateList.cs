@@ -33,7 +33,7 @@ namespace EnemyEditor
             if (File.Exists(path))
             {
                 string json = File.ReadAllText(path);
-                // Вот та самая строка, которую мы чинили. Скобки на месте. эээээ
+                //тут скобки чинилааээ
                 Enemies = JsonSerializer.Deserialize<List<CEnemyTemplate>>(json) ?? new List<CEnemyTemplate>();
             }
         }

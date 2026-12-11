@@ -58,7 +58,8 @@
                 <TextBlock Text="УРОВЕНЬ" FontSize="14" HorizontalAlignment="Center"/>
                 <TextBlock x:Name="TbLevel" Text="1" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
 
-                <!-- БЛОК ЦЕНЫ УЛУЧШЕНИЯ -->
+            
+          
                 <TextBlock Text="ЦЕНА УЛУЧШЕНИЯ" FontSize="14" HorizontalAlignment="Center"/>
                 <TextBlock x:Name="TbUpgradeCost" Text="10" FontSize="22" FontWeight="Bold" Foreground="#FFD700" HorizontalAlignment="Center" Margin="0,0,0,15"/>
 
