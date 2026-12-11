@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace EnemyEditor
+﻿namespace EnemyEditor
 {
     public class Player
     {
@@ -26,12 +22,18 @@ namespace EnemyEditor
 
         public bool TryUpgrade()
         {
-            // Упрощенная проверка, что золота хватает (по длине строки)
-            if (Gold.ToString().Length >= UpgradeCost.ToString().Length)
+            string goldStr = Gold.ToString();
+            string costStr = UpgradeCost.ToString();
+
+            // Сравниваем числа нормально
+            bool canAfford = goldStr.Length > costStr.Length ||
+                            (goldStr.Length == costStr.Length && string.Compare(goldStr, costStr) >= 0);
+
+            if (canAfford)
             {
                 Gold = Gold - UpgradeCost;
-                Damage = Damage * 1.5; // Увеличиваем урон
-                UpgradeCost = UpgradeCost * 2.0; // Дорожает апгрейд
+                Damage = Damage * 1.5;
+                UpgradeCost = UpgradeCost * 1.2;
                 Lvl++;
                 return true;
             }

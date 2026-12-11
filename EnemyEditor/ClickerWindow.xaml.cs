@@ -1,6 +1,5 @@
 ﻿using System;
 using System.IO;
-using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
@@ -17,7 +16,6 @@ namespace EnemyEditor
         public ClickerWindow()
         {
             InitializeComponent();
-
             player = new Player();
 
             enemyTemplates = new CEnemyTemplateList();
@@ -25,7 +23,7 @@ namespace EnemyEditor
 
             if (enemyTemplates.Enemies.Count == 0)
             {
-                enemyTemplates.AddEnemy("Тестовый Снеговик", "snowman.png", 10, 1.0, 5, 1.0, 1.0);
+                enemyTemplates.AddEnemy("Снеговик", "snowman.png", 10, 1.0, 5, 1.0, 1.0);
             }
 
             SpawnEnemy();
@@ -38,26 +36,31 @@ namespace EnemyEditor
             currentEnemy = new Enemy(template);
 
             TbEnemyName.Text = currentEnemy.Name;
-            TbEnemyHealth.Text = $"HP: {currentEnemy.CurrentHealth}";
+            TbEnemyHealth.Text = $"HP: {currentEnemy.CurrentHealth.ToString()}";
 
-            if (!string.IsNullOrEmpty(currentEnemy.IconName))
+            try
             {
-                try
+                string iconsFolder = "";
+                if (File.Exists("icons_path.txt"))
                 {
-                    string imagePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, currentEnemy.IconName);
-                    if (File.Exists(imagePath))
-                    {
-                        EnemyImage.Source = new BitmapImage(new Uri(imagePath));
-                    }
-                    else
-                    {
-                        EnemyImage.Source = null;
-                    }
+                    iconsFolder = File.ReadAllText("icons_path.txt");
                 }
-                catch
+
+                // Собираем путь: Папка_иконок + Имя_файла_из_JSON
+                string imagePath = Path.Combine(iconsFolder, currentEnemy.IconName);
+
+                if (File.Exists(imagePath))
                 {
-                    EnemyImage.Source = null;
+                    EnemyImage.Source = new BitmapImage(new Uri(imagePath, UriKind.Absolute));
                 }
+                else
+                {
+                    EnemyImage.Source = null; // Красный квадрат, если нет файла
+                }
+            }
+            catch
+            {
+                EnemyImage.Source = null;
             }
         }
 
@@ -66,6 +69,7 @@ namespace EnemyEditor
             TbGold.Text = player.Gold.ToString();
             TbDamage.Text = player.Damage.ToString();
             TbLevel.Text = player.Lvl.ToString();
+            TbUpgradeCost.Text = player.UpgradeCost.ToString();
         }
 
         private void EnemyImage_MouseDown(object sender, MouseButtonEventArgs e)
@@ -73,7 +77,7 @@ namespace EnemyEditor
             if (currentEnemy == null) return;
 
             bool isDead = currentEnemy.TakeDamage(player.Damage);
-            TbEnemyHealth.Text = $"HP: {currentEnemy.CurrentHealth}";
+            TbEnemyHealth.Text = $"HP: {currentEnemy.CurrentHealth.ToString()}";
 
             if (isDead)
             {
@@ -91,7 +95,7 @@ namespace EnemyEditor
             }
             else
             {
-                MessageBox.Show("Не хватает золота для улучшения!", "Новый год отменяется :(");
+                MessageBox.Show("Не хватает золота!");
             }
         }
 

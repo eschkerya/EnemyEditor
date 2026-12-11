@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EnemyEditor
 {
@@ -23,13 +21,18 @@ namespace EnemyEditor
 
         public bool TakeDamage(BigNumber damage)
         {
-            CurrentHealth = CurrentHealth - damage;
-            if (CurrentHealth.ToString() == "0" || CurrentHealth.ToString().StartsWith("-"))
+            // Если урон больше или равен текущему здоровью, враг сразу умирает
+            // Чтобы не было багов с вычитанием BigNumber, мы просто проверяем это условие
+            if (damage.ToString().Length > CurrentHealth.ToString().Length ||
+               (damage.ToString().Length == CurrentHealth.ToString().Length && string.Compare(damage.ToString(), CurrentHealth.ToString()) >= 0))
             {
                 CurrentHealth = new BigNumber("0");
-                return true; // Враг побежден
+                return true; // Враг мертв
             }
-            return false;
+
+            // Если урон меньше, просто вычитаем
+            CurrentHealth = CurrentHealth - damage;
+            return false; // Враг жив
         }
     }
 }

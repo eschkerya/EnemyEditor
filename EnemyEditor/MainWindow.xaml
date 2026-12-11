@@ -5,15 +5,12 @@
         Background="#0B3B24">
 
     <Window.Resources>
-        <!-- Стили для текста -->
         <Style TargetType="TextBlock">
             <Setter Property="Foreground" Value="#FFD700"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="FontFamily" Value="Georgia"/>
             <Setter Property="Margin" Value="0,8,0,4"/>
         </Style>
-
-        <!-- Стили для полей ввода -->
         <Style TargetType="TextBox">
             <Setter Property="Background" Value="#5B1B1B"/>
             <Setter Property="Foreground" Value="#FFFFFF"/>
@@ -22,8 +19,6 @@
             <Setter Property="Margin" Value="0,0,0,12"/>
             <Setter Property="FontSize" Value="14"/>
         </Style>
-
-        <!-- Стили для кнопок -->
         <Style TargetType="Button">
             <Setter Property="Foreground" Value="#FFFFFF"/>
             <Setter Property="FontFamily" Value="Georgia"/>
@@ -43,7 +38,6 @@
                 </Setter.Value>
             </Setter>
         </Style>
-
         <Style x:Key="RedButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Background" Value="#C0392B"/>
             <Setter Property="BorderBrush" Value="#922B21"/>
@@ -53,7 +47,6 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
-
         <Style x:Key="GoldButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Background" Value="#FFD700"/>
             <Setter Property="Foreground" Value="#000000"/>
@@ -65,7 +58,6 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
-
         <Style x:Key="GreenButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Background" Value="#0B3B24"/>
             <Setter Property="BorderBrush" Value="#FFD700"/>
@@ -76,8 +68,6 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
-
-        <!-- Стиль карточек в списке -->
         <Style TargetType="ListBoxItem">
             <Setter Property="Background" Value="#5B1B1B"/>
             <Setter Property="BorderBrush" Value="#FFD700"/>
@@ -99,37 +89,6 @@
                 </Setter.Value>
             </Setter>
         </Style>
-
-        <!-- ЗОЛОТОЙ СТИЛЬ ДЛЯ ПОЛЗУНКА ПРОКРУТКИ (чтобы не было белых уродцев) -->
-        <Style TargetType="ScrollBar">
-            <Setter Property="Background" Value="#145A32"/>
-            <Setter Property="Width" Value="12"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ScrollBar">
-                        <Grid Background="{TemplateBinding Background}">
-                            <Track x:Name="PART_Track" IsDirectionReversed="True">
-                                <Track.Thumb>
-                                    <Thumb>
-                                        <Thumb.Template>
-                                            <ControlTemplate TargetType="Thumb">
-                                                <Border Background="#FFD700" CornerRadius="6" Margin="2"/>
-                                            </ControlTemplate>
-                                        </Thumb.Template>
-                                    </Thumb>
-                                </Track.Thumb>
-                                <Track.IncreaseRepeatButton>
-                                    <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0"/>
-                                </Track.IncreaseRepeatButton>
-                                <Track.DecreaseRepeatButton>
-                                    <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0"/>
-                                </Track.DecreaseRepeatButton>
-                            </Track>
-                        </Grid>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
     </Window.Resources>
 
     <Grid Margin="20">
@@ -139,7 +98,6 @@
             <ColumnDefinition Width="1.5*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- ЛЕВАЯ КОЛОНКА -->
         <Border Grid.Column="0" BorderBrush="#FFD700" BorderThickness="2" CornerRadius="10" Margin="0,0,15,0" Background="#145A32">
             <DockPanel>
                 <Border DockPanel.Dock="Top" Background="#C0392B" CornerRadius="8,8,0,0" Padding="10" BorderBrush="#FFD700" BorderThickness="0,0,0,2">
@@ -149,7 +107,6 @@
             </DockPanel>
         </Border>
 
-        <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
         <Border Grid.Column="1" BorderBrush="#FFD700" BorderThickness="2" CornerRadius="10" Margin="0,0,15,0" Background="#145A32">
             <StackPanel Margin="15">
                 <TextBlock Text="✧˖°❄ НОВЫЙ ВРАГ ❄°˖✧" Foreground="#FFD700" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center" Margin="0,0,0,20"/>
@@ -167,39 +124,38 @@
 
                 <Button Content="СОХРАНИТЬ В JSON" Click="SaveButton_Click" Style="{StaticResource GoldButton}"/>
                 <Button Content="ЗАГРУЗИТЬ ИЗ JSON" Click="LoadButton_Click" Style="{StaticResource GoldButton}"/>
+
+                <!-- КНОПКА КЛИКЕРА -->
+                <Button Content="ЗАПУСТИТЬ КЛИКЕР" Click="OpenClicker_Click" Style="{StaticResource GoldButton}" Margin="0,10,0,0"/>
+
                 <TextBlock Text="༶･･༝﹡˖˟ ⸜₍⁽ˊ꒳ˋ⁾₎⸝ ༝﹡˖˟･･༶" Foreground="#FFD700" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" Margin="0,15,0,0"/>
             </StackPanel>
         </Border>
 
-        <!-- ПРАВАЯ КОЛОНКА (ИКОНКИ) -->
         <Border Grid.Column="2" BorderBrush="#FFD700" BorderThickness="2" CornerRadius="10" Background="#145A32">
             <DockPanel>
                 <Border DockPanel.Dock="Top" Background="#C0392B" CornerRadius="8,8,0,0" Padding="10" BorderBrush="#FFD700" BorderThickness="0,0,0,2">
                     <TextBlock Text="༶･･༝﹡˖˟ ИКОНКИ ༝﹡˖˟･･༶" Foreground="#FFD700" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
                 </Border>
-
-                <StackPanel Margin="10" DockPanel.Dock="Top">
+                <StackPanel Margin="10">
                     <Button Content="ВЫБРАТЬ ПАПКУ" Click="LoadIcons_Click" Style="{StaticResource RedButton}"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ListBox x:Name="IconsListBox" BorderThickness="0" Background="Transparent" SelectionChanged="IconsListBox_SelectionChanged">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Width" Value="100"/>
+                                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                    <Setter Property="Padding" Value="5"/>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                        </ListBox>
+                    </ScrollViewer>
                 </StackPanel>
-
-                <!-- ТУТ МАГИЯ: ScrollViewer, который растягивается на оставшееся место -->
-                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="5">
-                    <ListBox x:Name="IconsListBox" BorderThickness="0" Background="Transparent" SelectionChanged="IconsListBox_SelectionChanged" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                        <ListBox.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <!-- Задаем ширину 210, чтобы ровно 2 иконки по 100px влезали в ряд и переносились -->
-                                <WrapPanel Orientation="Horizontal" Width="210"/>
-                            </ItemsPanelTemplate>
-                        </ListBox.ItemsPanel>
-                        <ListBox.ItemContainerStyle>
-                            <Style TargetType="ListBoxItem">
-                                <Setter Property="Width" Value="100"/>
-                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
-                                <Setter Property="Padding" Value="5"/>
-                            </Style>
-                        </ListBox.ItemContainerStyle>
-                    </ListBox>
-                </ScrollViewer>
             </DockPanel>
         </Border>
     </Grid>

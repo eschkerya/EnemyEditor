@@ -1,15 +1,13 @@
 ﻿<Window x:Class="EnemyEditor.ClickerWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Новогодний Кликер" Height="500" Width="650"
+        Title="Новогодний Кликер" Height="520" Width="650"
         Background="#5B1B1B">
-
     <Window.Resources>
         <Style TargetType="TextBlock">
             <Setter Property="Foreground" Value="#FFD700"/>
             <Setter Property="FontFamily" Value="Georgia"/>
         </Style>
-
         <Style TargetType="Button">
             <Setter Property="Foreground" Value="#FFFFFF"/>
             <Setter Property="FontFamily" Value="Georgia"/>
@@ -30,7 +28,6 @@
             </Setter>
         </Style>
     </Window.Resources>
-
     <Grid Margin="20">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -39,10 +36,10 @@
 
         <Border Grid.Column="0" BorderBrush="#FFD700" BorderThickness="2" CornerRadius="10" Background="#8B0000">
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                <TextBlock Text=".｡❅*⋆⍋* ВРАГ ⍋*⋆*❅｡." FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                <TextBlock Text="ВРАГ" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15"/>
 
-                <Border BorderBrush="#FFD700" BorderThickness="2" Width="160" Height="160" Background="#2D2D30">
-                    <Image x:Name="EnemyImage" MouseDown="EnemyImage_MouseDown" Cursor="Hand" Stretch="Uniform"/>
+                <Border BorderBrush="#FFD700" BorderThickness="2" Width="160" Height="160" Background="Red" MouseDown="EnemyImage_MouseDown" Cursor="Hand">
+                    <Image x:Name="EnemyImage" Stretch="Uniform"/>
                 </Border>
 
                 <TextBlock x:Name="TbEnemyName" Text="Имя Врага" FontSize="18" HorizontalAlignment="Center" Margin="0,15,0,5"/>
@@ -52,19 +49,21 @@
 
         <Border Grid.Column="1" BorderBrush="#FFD700" BorderThickness="2" CornerRadius="10" Background="#8B0000" Margin="15,0,0,0" Padding="15">
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="✧ ЗОЛОТО ✧" FontSize="14" HorizontalAlignment="Center"/>
-                <TextBlock x:Name="TbGold" Text="0" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                <TextBlock Text="ЗОЛОТО" FontSize="14" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="TbGold" Text="0" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
 
-                <TextBlock Text="✧ УРОН ✧" FontSize="14" HorizontalAlignment="Center"/>
-                <TextBlock x:Name="TbDamage" Text="1" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                <TextBlock Text="УРОН" FontSize="14" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="TbDamage" Text="1" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
 
-                <TextBlock Text="✧ УРОВЕНЬ ✧" FontSize="14" HorizontalAlignment="Center"/>
-                <TextBlock x:Name="TbLevel" Text="1" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,25"/>
+                <TextBlock Text="УРОВЕНЬ" FontSize="14" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="TbLevel" Text="1" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+                <!-- БЛОК ЦЕНЫ УЛУЧШЕНИЯ -->
+                <TextBlock Text="ЦЕНА УЛУЧШЕНИЯ" FontSize="14" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="TbUpgradeCost" Text="10" FontSize="22" FontWeight="Bold" Foreground="#FFD700" HorizontalAlignment="Center" Margin="0,0,0,15"/>
 
                 <Button Content="УЛУЧШИТЬ УРОН" Click="UpgradeButton_Click" Background="#0B3B24" BorderBrush="#FFD700"/>
                 <Button Content="СМЕНИТЬ ВРАГА" Click="NextEnemyButton_Click" Background="#FFD700" Foreground="#000000" BorderBrush="#B8860B"/>
-
-                <TextBlock Text="༶･･༝﹡˖˟ ⸜₍⁽ˊ꒳ˋ⁾₎⸝ ༝﹡˖˟･･༶" FontSize="12" HorizontalAlignment="Center" Margin="0,15,0,0"/>
             </StackPanel>
         </Border>
     </Grid>

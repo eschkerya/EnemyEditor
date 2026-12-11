@@ -29,8 +29,11 @@ namespace EnemyEditor
             if (dialog.ShowDialog() == true)
             {
                 string path = dialog.FolderName;
-                IconsListBox.Items.Clear();
 
+                // СОХРАНЯЕМ ПУТЬ В ФАЙЛ, ЧТОБЫ КЛИКЕР ЕГО ВИДЕЛ
+                File.WriteAllText("icons_path.txt", path);
+
+                IconsListBox.Items.Clear();
                 string[] files = Directory.GetFiles(path, "*.*", SearchOption.TopDirectoryOnly);
                 int count = 0;
 
@@ -51,16 +54,13 @@ namespace EnemyEditor
                             IconsListBox.Items.Add(img);
                             count++;
                         }
-                        catch
-                        {
-                            // Если файл битый — пропускаем
-                        }
+                        catch { }
                     }
                 }
 
                 if (count == 0)
                 {
-                    MessageBox.Show("В выбранной папке не найдено картинок (.png, .jpg)!\nПуть: " + path);
+                    MessageBox.Show("В выбранной папке не найдено картинок!\nПуть: " + path);
                 }
             }
         }
@@ -119,6 +119,11 @@ namespace EnemyEditor
             enemyList.LoadFromJson("enemies.json");
             UpdateUI();
             MessageBox.Show("Загружено из enemies.json!");
+        }
+        private void OpenClicker_Click(object sender, RoutedEventArgs e)
+        {
+            ClickerWindow clicker = new ClickerWindow();
+            clicker.Show();
         }
     }
 }
