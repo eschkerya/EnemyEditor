@@ -75,22 +75,22 @@ namespace EnemyEditor
         {
             Point pos = e.GetPosition(Scene);
 
-            // Проверяем, попал ли клик по какому-то кружку
             for (int i = controller.ObjectsCount - 1; i >= 0; i--)
             {
                 var obj = controller.GetObjectAt(i);
                 if (obj.IsMouseOnObject(pos))
                 {
-                    // Удаляем кружок с экрана и из контроллера
+                    // Вот тут мы вызываем OnClick — он сам решит, сколько очков дать!
+                    obj.OnClick(null, controller, pos);
+
                     Scene.Children.Remove(obj.GetSprite());
                     controller.RemoveObjectAt(i);
 
-                    // Начисляем очки
-                    controller.AddPoints(10);
                     TbPoints.Text = $"Очки: {controller.Points}";
                     break;
                 }
             }
+  
         }
     }
 }
