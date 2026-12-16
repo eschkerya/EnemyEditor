@@ -4,7 +4,7 @@ using System.Text;
 
 namespace EnemyEditor
 {
-    public class CEnemyTemplate
+    public abstract class CEnemyTemplate
     {
         public string Name { get; set; }
         public string IconName { get; set; }
