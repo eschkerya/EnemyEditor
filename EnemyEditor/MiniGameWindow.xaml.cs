@@ -53,18 +53,20 @@ namespace EnemyEditor
         {
             double size = rnd.Next(30, 60);
 
-            // Максимальные координаты с учётом размера кружка
             double maxX = Scene.ActualWidth - size - 10;
             double maxY = Scene.ActualHeight - size - 10;
-
-            // Если размеры сцены ещё не посчитаны (0), используем примерные
             if (maxX <= 0) maxX = 500;
             if (maxY <= 0) maxY = 300;
 
             double x = rnd.Next(10, (int)maxX);
             double y = rnd.Next(10, (int)maxY);
 
-            var obj = new CPointGiver(new Point(x, y), size, 5);
+            CCollectable obj;
+            if (rnd.Next(2) == 0)
+                obj = new CPointGiver(new Point(x, y), size, 5);
+            else
+                obj = new CBonusPoints(new Point(x, y), size, 5);
+
             controller.AddObject(obj);
             Scene.Children.Add(obj.GetSprite());
         }

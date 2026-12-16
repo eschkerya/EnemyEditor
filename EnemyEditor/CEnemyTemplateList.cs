@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 
@@ -18,13 +15,17 @@ namespace EnemyEditor
 
         public void AddEnemy(string name, string iconName, int baseLife, double lifeModifier, int baseGold, double goldModifier, double spawnChance)
         {
-            CEnemyTemplate newEnemy = new CEnemyTemplate(name, iconName, baseLife, lifeModifier, baseGold, goldModifier, spawnChance);
+            CEnemyTemplate newEnemy = new CNormalEnemyTemplate(name, iconName, baseLife, lifeModifier, baseGold, goldModifier, spawnChance);
             Enemies.Add(newEnemy);
         }
 
         public void SaveToJson(string path)
         {
-            string json = JsonSerializer.Serialize(Enemies, new JsonSerializerOptions { WriteIndented = true });
+            var options = new JsonSerializerOptions();
+            options.WriteIndented = true;
+            options.Converters.Add(new EnemyTemplateConverter());
+
+            string json = JsonSerializer.Serialize(Enemies, options);
             File.WriteAllText(path, json);
         }
 
@@ -33,8 +34,15 @@ namespace EnemyEditor
             if (File.Exists(path))
             {
                 string json = File.ReadAllText(path);
-                //тут скобки чинилааээ
-                Enemies = JsonSerializer.Deserialize<List<CEnemyTemplate>>(json) ?? new List<CEnemyTemplate>();
+
+                var options = new JsonSerializerOptions();
+                options.Converters.Add(new EnemyTemplateConverter());
+
+                List<CEnemyTemplate> loaded = JsonSerializer.Deserialize<List<CEnemyTemplate>>(json, options);
+                if (loaded != null)
+                {
+                    Enemies = loaded;
+                }
             }
         }
     }
