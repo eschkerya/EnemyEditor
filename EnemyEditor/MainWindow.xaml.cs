@@ -125,5 +125,10 @@ namespace EnemyEditor
             ClickerWindow clicker = new ClickerWindow();
             clicker.Show();
         }
+        private void OpenMiniGame_Click(object sender, RoutedEventArgs e)
+        {
+            MiniGameWindow mini = new MiniGameWindow();
+            mini.Show();
+        }
     }
 }
