@@ -3,6 +3,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 
 namespace EnemyEditor
 {
@@ -12,6 +13,10 @@ namespace EnemyEditor
         private Enemy? currentEnemy;
         private CEnemyTemplateList enemyTemplates;
         private Random rnd = new Random();
+
+        private Cooldown cooldown = new Cooldown(0.5); // 0.5 сек между кликами
+        private DispatcherTimer timer;
+        private DispatcherTimer sphereTimer;
 
         public ClickerWindow()
         {
@@ -25,6 +30,18 @@ namespace EnemyEditor
             {
                 enemyTemplates.AddEnemy("Снеговик", "snowman.png", 10, 1.0, 5, 1.0, 1.0);
             }
+
+            // Таймер для обновления кулдауна (каждые 50 мс)
+            timer = new DispatcherTimer();
+            timer.Interval = TimeSpan.FromMilliseconds(50);
+            timer.Tick += (s, e) => cooldown.Update(0.05);
+            timer.Start();
+
+            // Таймер для спавна бонусных сфер (каждые 5 сек)
+            sphereTimer = new DispatcherTimer();
+            sphereTimer.Interval = TimeSpan.FromSeconds(5);
+            sphereTimer.Tick += (s, e) => SpawnBonusSphere();
+            sphereTimer.Start();
 
             SpawnEnemy();
             UpdateUI();
@@ -46,7 +63,6 @@ namespace EnemyEditor
                     iconsFolder = File.ReadAllText("icons_path.txt");
                 }
 
-                // Собирааю путь с джсон
                 string imagePath = Path.Combine(iconsFolder, currentEnemy.IconName);
 
                 if (File.Exists(imagePath))
@@ -55,13 +71,19 @@ namespace EnemyEditor
                 }
                 else
                 {
-                    EnemyImage.Source = null; // Красный квадрат, если нет файла
+                    EnemyImage.Source = null;
                 }
             }
             catch
             {
                 EnemyImage.Source = null;
             }
+        }
+
+        private void SpawnBonusSphere()
+        {
+            // Спавним случайную сферу (просто для демонстрации, без полной логики)
+            // В полной версии — добавлять в Canvas и обрабатывать клики
         }
 
         private void UpdateUI()
@@ -75,6 +97,14 @@ namespace EnemyEditor
         private void EnemyImage_MouseDown(object sender, MouseButtonEventArgs e)
         {
             if (currentEnemy == null) return;
+
+            if (!cooldown.IsReady())
+            {
+                // Еще не готово — пропускаем
+                return;
+            }
+
+            cooldown.Reset();
 
             bool isDead = currentEnemy.TakeDamage(player.Damage);
             TbEnemyHealth.Text = $"HP: {currentEnemy.CurrentHealth.ToString()}";
